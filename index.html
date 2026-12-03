@@ -18,9 +18,11 @@
         .sub { color: var(--muted); margin-top: 0.4rem; }
         .header-right-logos { display: flex; align-items: center; justify-content: center; gap: 0.8rem; }
         .header-logo { max-height: 85px; width: auto; border-radius: 6px; border: 1px solid var(--border); }
-        .badges { margin-top: 1.2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; }
+        .badges { margin-top: 1.2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; align-items: center; }
         .badge-qrv { padding: 0.3rem 0.9rem; background: rgba(63, 185, 80, 0.15); color: var(--green); border: 1px solid var(--green); border-radius: 20px; font-size: 0.9rem; font-weight: 600; }
         .badge-utc { padding: 0.3rem 0.9rem; background: var(--bg); color: var(--accent); border: 1px solid var(--border); border-radius: 20px; font-family: monospace; font-size: 0.9rem; font-weight: bold; }
+        .badge-lang { padding: 0.3rem 0.9rem; background: rgba(88, 166, 255, 0.15); color: var(--accent); border: 1px solid var(--accent); border-radius: 20px; font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: 0.2s; }
+        .badge-lang:hover { background: var(--accent); color: #0d1117; }
         nav { background: #090c10; border-bottom: 1px solid var(--border); padding: 0.8rem; text-align: center; position: sticky; top: 0; z-index: 100; }
         nav a { color: var(--text); text-decoration: none; margin: 0 0.6rem; font-weight: 500; font-size: 0.95rem; display: inline-block; }
         nav a:hover { color: var(--accent); }
@@ -41,6 +43,9 @@
         .photo-box img { max-width: 100%; max-height: 380px; width: auto; border-radius: 6px; border: 1px solid var(--border); }
         .hobby-item { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; }
         .hobby-item img { width: 100%; height: 200px; object-fit: cover; border-radius: 4px; margin-top: 0.8rem; border: 1px solid var(--border); }
+        .soft-list { list-style: none; margin-left: 0; margin-top: 0.5rem; }
+        .soft-list li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+        .soft-list li:last-child { border-bottom: none; }
         .btns { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
         a.btn { background: var(--accent); color: #0d1117; padding: 0.5rem 1rem; border-radius: 5px; text-decoration: none; font-weight: bold; font-size: 0.95rem; display: inline-block; }
         a.btn:hover { opacity: 0.9; }
@@ -68,6 +73,7 @@
     <div class="badges">
         <div class="badge-qrv">● QRV: KV (SSB / CW) • VKV/UKV (FM / SSB / DMR TG 230)</div>
         <div class="badge-utc" id="utc">UTC</div>
+        <a href="https://translate.goog" target="_blank" rel="noopener" class="badge-lang">🇬🇧 English (Translate)</a>
     </div>
     <script>
         function tick() {
@@ -81,11 +87,10 @@
 <nav>
     <a href="#o-mne">O mně</a>
     <a href="#rig">Vybavení</a>
-    <a href="#hobbies">Hobbies</a>
+    <a href="#hobbies">Hobbies & Používám</a>
     <a href="#geocaching">Geocaching</a>
     <a href="#zavody">Závody</a>
     <a href="#qsl">Logbook & QSL</a>
-    <a href="#odkazy">Odkazy</a>
     <a href="#sireni">Šíření vln</a>
     <a href="#pocasi">Meteostanice</a>
 </nav>
@@ -139,7 +144,7 @@
     </section>
 
     <section id="hobbies" class="card">
-        <h2>Hobbies a další aktivity</h2>
+        <h2>Hobbies a používaný software</h2>
         <div class="grid">
             <div class="hobby-item">
                 <div>
@@ -152,121 +157,4 @@
             <div class="hobby-item">
                 <div>
                     <h3>2. Dobrovolný hasič – SDH Úpořiny</h3>
-                    <p>Aktivně působím jako dobrovolný hasič ve sboru <strong>SDH Úpořiny</strong>.</p>
-                </div>
-                <img src="fotky/sdhuporiny.jpg" alt="SDH Úpořiny">
-            </div>
-
-            <div class="hobby-item">
-                <div>
-                    <h3>3. Střelnice Hrobčice</h3>
-                    <p>Dalším z mých koníčků je sportovní střelba a návštěvy střelnice v Hrobčicích.</p>
-                    <p style="margin-top: 0.5rem;"><a href="https://strelnicehrobcice.cz" target="_blank" rel="noopener" class="link">Web Střelnice Hrobčice →</a></p>
-                </div>
-                <img src="fotky/strelnice.jpg" alt="Střelnice Hrobčice">
-            </div>
-        </div>
-    </section>
-
-    <section id="geocaching" class="card">
-        <h2>Geocaching</h2>
-        <p>Kromě rádiových vln se věnuji také geocachingu a mám založenou vlastní kešku, kterou můžete při toulkách okolím odlovit:</p>
-        <table style="margin-top: 1rem;">
-            <tr><td><strong>Název kešky:</strong></td><td><strong>Výhledovka</strong></td></tr>
-            <tr><td><strong>GC kód:</strong></td><td><strong>GCBWEE3</strong></td></tr>
-            <tr><td><strong>Oblast:</strong></td><td>Ústecký kraj (okres Teplice)</td></tr>
-        </table>
-              <div class="btns">
-            <a href="https://coord.info" target="_blank" rel="noopener" class="btn">Zobrazit kešku GCBWEE3 na Geocaching.com</a>
-        </div>
-    </section>
-
-    <section id="zavody" class="card">
-        <h2>Závody a diplomy</h2>
-        <div class="grid">
-            <div>
-                <h3>Závodní provoz (OK4G / OK1IGR)</h3>
-                <ul>
-                    <li><strong>Soutěžní značka:</strong> OK4G</li>
-                    <li><strong>Provozní módy:</strong> SSB, CW</li>
-                    <li><strong>Pásma:</strong> KV a VKV</li>
-                </ul>
-            </div>
-            <div>
-                <h3>Diplomy</h3>
-                <ul>
-                    <li><strong>DXCC / WAC / WAZ:</strong> Průběžně plněno na KV</li>
-                    <li><strong>OK / OM závody:</strong> Účast a diplomová hodnocení</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-        <section id="qsl" class="card">
-        <h2>Logbook a QSL politika (OK1IGR & OK4G)</h2>
-        <ul>
-            <li><strong>Club Log:</strong> Ano (pravidelný upload pro obě značky + online kontrola spojení níže)</li>
-            <li><strong>LoTW (Logbook of The World):</strong> Ano</li>
-            <li><strong>QRZ.com Logbook:</strong> Ano</li>
-            <li><strong>QSL Bureau (ČRK):</strong> Ano, potvrzuji</li>
-            <li><strong>eQSL.cc:</strong> Ne (nepotvrzuji)</li>
-            <li><strong>Direct QSL:</strong> Ne (nepotvrzuji)</li>
-        </ul>
-
-     <section id="qsl" class="card">
-        <h2>Logbook a QSL politika (OK1IGR & OK4G)</h2>
-        <ul>
-            <li><strong>Club Log:</strong> Ano (pravidelný upload pro obě značky + online kontrola spojení níže)</li>
-            <li><strong>LoTW (Logbook of The World):</strong> Ano</li>
-            <li><strong>QRZ.com Logbook:</strong> Ano</li>
-            <li><strong>QSL Bureau (ČRK):</strong> Ano, potvrzuji</li>
-            <li><strong>eQSL.cc:</strong> Ne (nepotvrzuji)</li>
-            <li><strong>Direct QSL:</strong> Ne (nepotvrzuji)</li>
-        </ul>
-
-        <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.8rem; margin-top: 1.5rem;">
-            <h3 style="text-align: center; margin-bottom: 0.6rem;">Club Log – Online kontrola QSO (zadejte OK1IGR nebo OK4G)</h3>
-            <iframe src="https://clublog.org/logsearch.php" width="100%" height="420" frameborder="0" scrolling="yes" style="border-radius: 4px; background: #fff;"></iframe>
-        </div>
-
-        <div class="btns">
-            <a href="https://clublog.org/logsearch.php" target="_blank" rel="noopener" class="btn">Otevřít Club Log Search</a>
-            <a href="https://qrz.com" target="_blank" rel="noopener" class="btn btn-sec">QRZ.com: OK1IGR</a>
-            <a href="https://qrz.com" target="_blank" rel="noopener" class="btn btn-sec">QRZ.com: OK4G</a>
-        </div>
-    </section>
-      
-       <section id="qsl" class="card">
-        <h2>Logbook a QSL politika (OK1IGR & OK4G)</h2>
-        <ul>
-            <li><strong>Club Log:</strong> Ano (pravidelný upload pro obě značky + online kontrola spojení níže)</li>
-            <li><strong>LoTW (Logbook of The World):</strong> Ano</li>
-            <li><strong>QRZ.com Logbook:</strong> Ano</li>
-            <li><strong>QSL Bureau (ČRK):</strong> Ano, potvrzuji</li>
-            <li><strong>eQSL.cc:</strong> Ne (nepotvrzuji)</li>
-            <li><strong>Direct QSL:</strong> Ne (nepotvrzuji)</li>
-        </ul>
-
-            <section id="sireni" class="card">
-        <h2>Aktuální podmínky šíření vln</h2>
-        <div class="solar">
-            <a href="https://hamqsl.com" target="_blank" rel="noopener">
-                <img src="https://hamqsl.com" alt="Podmínky šíření vln">
-            </a>
-        </div>
-    </section>
-
-</div>
- <section id="pocasi" class="card">
-        <h2>Online meteostanice QTH Bystřany (OK1IGR)</h2>
-        <p>Aktuální meteorologická data z mé domácí stanice <strong>OK1IGR</strong> v Bystřanech (lokátor JO60wo) zapojené do sítě <strong>Weathercloud</strong>:</p>
-        <div class="btns">
-            <a href="https://weathercloud.net" target="_blank" rel="noopener" class="btn">Zobrazit aktuální počasí stanice OK1IGR na Weathercloud</a>
-        </div>
-    </section>
-<footer>
-    73! de OK1IGR / OK4G • Igor • QTH: Bystřany (JO60wo)
-</footer>
-
-</body>
-</html>
+                    <p>Aktivně působím jako dobrovolný hasič ve sboru <strong>SDH 
