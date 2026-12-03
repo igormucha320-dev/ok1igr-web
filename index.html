@@ -158,3 +158,117 @@
                 <div>
                     <h3>2. Dobrovolný hasič – SDH Úpořiny</h3>
                     <p>Aktivně působím jako dobrovolný hasič ve sboru <strong>SDH 
+  </div>
+                <img src="fotky/sdhuporiny.jpg" alt="SDH Úpořiny">
+            </div>
+
+            <div class="hobby-item" id="pouzivam">
+                <div>
+                    <h3>3. Používám (Software)</h3>
+                    <p>Programy, které využívám pro deník, závody a ovládání transceiverů:</p>
+                    <ul class="soft-list">
+                        <li>💻 <a href="https://log4om.com" target="_blank" rel="noopener" class="link"><strong>Log4OM</strong></a> – staniční deník</li>
+                        <li>🏆 <a href="https://hamdocs.com" target="_blank" rel="noopener" class="link"><strong>N1MM Logger+</strong></a> – závodní deník</li>
+                        <li>🎛️ <a href="https://yaesu.com" target="_blank" rel="noopener" class="link"><strong>DX10 Console</strong></a> – ovládání FTDX10</li>
+                        <li>📻 <a href="https://yaesu.com" target="_blank" rel="noopener" class="link"><strong>FTX-1 Console</strong></a> – ovládání FTX-1</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="geocaching" class="card">
+        <h2>Geocaching</h2>
+        <p>Kromě rádiových vln se věnuji také geocachingu a mám založenou vlastní kešku, kterou můžete při toulkách okolím odlovit:</p>
+        <table style="margin-top: 1rem;">
+            <tr><td><strong>Název kešky:</strong></td><td><strong>Výhledovka</strong></td></tr>
+            <tr><td><strong>GC kód:</strong></td><td><strong>GCBWEE3</strong></td></tr>
+            <tr><td><strong>Oblast:</strong></td><td>Ústecký kraj (okres Teplice)</td></tr>
+        </table>
+        <div class="btns">
+            <a href="https://coord.info" target="_blank" rel="noopener" class="btn">Zobrazit kešku GCBWEE3 na Geocaching.com</a>
+        </div>
+    </section>
+
+    <section id="zavody" class="card">
+        <h2>Závody a diplomy</h2>
+        <div class="grid">
+            <div>
+                <h3>Závodní provoz (OK4G / OK1IGR)</h3>
+                <ul>
+                    <li><strong>Soutěžní značka:</strong> OK4G</li>
+                    <li><strong>Provozní módy:</strong> SSB, CW</li>
+                    <li><strong>Pásma:</strong> KV a VKV</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Diplomy</h3>
+                <ul>
+                    <li><strong>DXCC / WAC / WAZ:</strong> Průběžně plněno na KV</li>
+                    <li><strong>OK / OM závody:</strong> Účast a diplomová hodnocení</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="qsl" class="card">
+        <h2>Logbook a QSL politika (OK1IGR & OK4G)</h2>
+        <ul>
+            <li><strong>Club Log:</strong> Ano (pravidelný upload pro obě značky + online kontrola spojení níže)</li>
+            <li><strong>LoTW (Logbook of The World):</strong> Ano</li>
+            <li><strong>QRZ.com Logbook:</strong> Ano</li>
+            <li><strong>QSL Bureau (ČRK):</strong> Ano, potvrzuji</li>
+            <li><strong>eQSL.cc:</strong> Ne (nepotvrzuji)</li>
+            <li><strong>Direct QSL:</strong> Ne (nepotvrzuji)</li>
+        </ul>
+
+        <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.8rem; margin-top: 1.5rem;">
+            <h3 style="text-align: center; margin-bottom: 0.6rem;">Club Log – Online kontrola QSO (zadejte OK1IGR nebo OK4G)</h3>
+            <iframe src="https://clublog.org" width="100%" height="420" frameborder="0" scrolling="yes" loading="lazy" style="border-radius: 4px; background: #fff;"></iframe>
+        </div>
+
+        <div class="btns">
+            <a href="https://clublog.org" target="_blank" rel="noopener" class="btn">Otevřít Club Log Search</a>
+            <a href="https://qrz.com" target="_blank" rel="noopener" class="btn btn-sec">QRZ.com: OK1IGR</a>
+            <a href="https://qrz.com" target="_blank" rel="noopener" class="btn btn-sec">QRZ.com: OK4G</a>
+        </div>
+    </section>
+
+    <section id="sireni" class="card">
+        <h2>Aktuální podmínky šíření vln</h2>
+        <div class="solar">
+            <a href="https://hamqsl.com" target="_blank" rel="noopener">
+                <img src="https://hamqsl.com" alt="Podmínky šíření vln">
+            </a>
+        </div>
+    </section>
+
+    <section id="pocasi" class="card">
+        <h2>Online meteostanice QTH Bystřany (OK1IGR)</h2>
+        <p>Aktuální meteorologická data z mé domácí stanice <strong>OK1IGR</strong> v Bystřanech (lokátor JO60wo) zapojené do sítě <strong>Weathercloud</strong>:</p>
+        <div class="btns">
+            <a href="https://weathercloud.net" target="_blank" rel="noopener" class="btn">Zobrazit aktuální počasí stanice OK1IGR na Weathercloud</a>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    73! de OK1IGR / OK4G • Igor • QTH: Bystřany (JO60wo)
+</footer>
+
+<script>
+    if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+    }
+    window.addEventListener('load', function() {
+        if (!window.location.hash) {
+            window.scrollTo(0, 0);
+            setTimeout(function() { window.scrollTo(0, 0); }, 300);
+            setTimeout(function() { window.scrollTo(0, 0); }, 1000);
+        }
+    });
+</script>
+
+</body>
+</html>
