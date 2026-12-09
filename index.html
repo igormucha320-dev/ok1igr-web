@@ -53,6 +53,8 @@
         a.btn-sec { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
         .solar { text-align: center; margin-top: 0.5rem; }
         .solar img { max-width: 100%; height: auto; border-radius: 4px; }
+        .wx-widget { text-align: center; margin-top: 1rem; }
+        .wx-widget img { max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border); }
         footer { text-align: center; padding: 2rem 1rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); margin-top: 1rem; }
     </style>
 </head>
@@ -235,8 +237,13 @@
     <div id="pocasi" class="card">
         <h2 data-i18n="wx_h2">Online meteostanice QTH Bystřany &ndash; Úpořiny (OK1IGR)</h2>
         <p data-i18n="wx_p">Aktuální meteorologická data z mé domácí stanice OK1IGR (lokátor JO60wo) zapojené do sítě Weathercloud:</p>
+        <div class="wx-widget">
+            <a href="https://app.weathercloud.net/d4939612698" target="_blank" rel="noopener">
+                <img src="https://app.weathercloud.net/device/sticker/4939612698" alt="Aktuální počasí stanice OK1IGR">
+            </a>
+        </div>
         <div class="btns">
-            <a href="https://app.weathercloud.net/" target="_blank" rel="noopener" class="btn" data-i18n="wx_btn">Aktuální počasí stanice OK1IGR</a>
+            <a href="https://app.weathercloud.net/d4939612698" target="_blank" rel="noopener" class="btn" data-i18n="wx_btn">Aktuální počasí stanice OK1IGR</a>
         </div>
     </div>
 
