@@ -87,7 +87,8 @@
     <a href="#rig" data-i18n="nav_rig">Vybavení</a>
     <a href="#hobbies" data-i18n="nav_hobbies">Hobbies &amp; Používám</a>
     <a href="#geocaching" data-i18n="nav_geo">Geocaching</a>
-    <a href="#zavody" data-i18n="nav_contests">Závody</a>
+     <a href="#zavody" data-i18n="nav_contests">Závody</a>
+    <a href="#odkazy" data-i18n="nav_links">Užitečné odkazy</a>
     <a href="#qsl" data-i18n="nav_qsl">Logbook &amp; QSL</a>
     <a href="#sireni" data-i18n="nav_prop">Šíření vln</a>
     <a href="#pocasi" data-i18n="nav_weather">Meteostanice</a>
@@ -110,7 +111,7 @@
                     <tr><td><strong data-i18n="tbl_loc">WW lokátor:</strong></td><td><strong>JO60wo</strong> (<a href="https://k7fry.com/grid/?qth=JO60wo" target="_blank" rel="noopener" class="link" data-i18n="tbl_map">mapa</a>)</td></tr>
                     <tr>
                         <td><strong data-i18n="tbl_zone">ITU / CQ zóna:</strong></td>
-                        <td>ITU 28 / CQ 15 <img src="fotky/vedleiaru.png" alt="IARU" class="inline-icon"></td>
+                        <td>ITU 28 / CQ 15</td>
                     </tr>
                     <tr><td><strong>E-mail:</strong></td><td><a href="mailto:ok1igr@email.cz" class="link"><strong>ok1igr@email.cz</strong></a></td></tr>
                 </table>
@@ -185,28 +186,30 @@
             <a href="https://coord.info/GCBWEE3" target="_blank" rel="noopener" class="btn" data-i18n="geo_btn">Zobrazit kešku GCBWEE3 na Geocaching.com</a>
         </div>
     </div>
-
-    <div id="zavody" class="card">
-        <h2 data-i18n="con_h2">Závody a diplomy</h2>
-        <div class="grid">
-            <div>
-                <h3 data-i18n="con_sub1">Závodní provoz (OK4G / OK1IGR)</h3>
-                <ul>
-                    <li data-i18n="con_call"><strong>Soutěžní značka:</strong> OK4G</li>
-                    <li data-i18n="con_modes"><strong>Provozní módy:</strong> SSB, CW</li>
-                    <li data-i18n="con_bands"><strong>Pásma:</strong> KV a VKV</li>
-                </ul>
-            </div>
-            <div>
-                <h3 data-i18n="con_sub2">Diplomy</h3>
-                <ul>
-                    <li data-i18n="con_aw1"><strong>DXCC / WAC / WAZ:</strong> Průběžně plněno na KV</li>
-                    <li data-i18n="con_aw2"><strong>OK / OM závody:</strong> Účast a diplomová hodnocení</li>
-                </ul>
-            </div>
+ <div id="zavody" class="card">
+        <h2 data-i18n="con_h2">Závody a kalendář</h2>
+        <p data-i18n="con_intro">V závodech vysílám pod značkou <strong>OK4G</strong> nebo <strong>OK1IGR</strong> (SSB, CW, FM na KV i VKV). Automatický přehled nejbližších termínů:</p>
+        <table style="margin-top: 0.8rem;">
+            <tbody id="contest-list"></tbody>
+        </table>
+        <div class="btns">
+            <a href="https://contestcalendar.com" target="_blank" rel="noopener" class="btn btn-sec" data-i18n="con_btn_kv">Kalendář KV závodů (WA7BNM)</a>
+            <a href="https://crk.cz" target="_blank" rel="noopener" class="btn btn-sec" data-i18n="con_btn_vkv">VKV závody ČRK</a>
         </div>
     </div>
 
+    <div id="odkazy" class="card">
+        <h2 data-i18n="links_h2">Užitečné odkazy</h2>
+        <ul>
+            <li><a href="https://ceskyradioklub.cz" target="_blank" rel="noopener" class="link"><strong>Český radioklub (ČRK)</strong></a> &ndash; oficiální stránky, aktuality a QSL služba</li>
+            <li><a href="https://yaesu.com" target="_blank" rel="noopener" class="link"><strong>Yaesu.com</strong></a> &ndash; manuály a firmware pro FTDX10 a FTX-1</li>
+            <li><a href="https://vkvpa.hamradio.cz" target="_blank" rel="noopener" class="link"><strong>VKV Provozní aktiv &amp; deníky</strong></a> &ndash; výsledky a online hlášení VKV PA</li>
+            <li><a href="http://vkvzavody.crk.cz" target="_blank" rel="noopener" class="link"><strong>Odesílání deníků VKV (ČRK)</strong></a> &ndash; portál pro EDI deníky (Subregionály, Polní den, IARU)</li>
+            <li><a href="https://ssbliga.nagano.cz" target="_blank" rel="noopener" class="link"><strong>SSB Liga</strong></a> &ndash; český KV závod na 80 m (1. sobota v měsíci)</li>
+            <li><a href="https://fmpohar.nagano.cz" target="_blank" rel="noopener" class="link"><strong>FM Pohár</strong></a> &ndash; český VKV závod na 2 m a 70 cm (2. sobota v měsíci)</li>
+        </ul>
+    </div>
+   
     <div id="qsl" class="card">
         <h2 data-i18n="qsl_h2">Logbook a QSL politika (OK1IGR &amp; OK4G)</h2>
         <ul>
@@ -414,5 +417,96 @@
         setLang(saved);
     });
 </script>
+<script>
+    function getNthWeekday(y, m, w, n) {
+        var first = new Date(y, m, 1);
+        var diff = (w - first.getDay() + 7) % 7;
+        return new Date(y, m, 1 + diff + (n - 1) * 7);
+    }
+
+    function nextContest(w, n, months) {
+        var now = new Date();
+        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        for (var i = 0; i < 14; i++) {
+            var y = today.getFullYear() + Math.floor((today.getMonth() + i) / 12);
+            var m = (today.getMonth() + i) % 12;
+            if (months && months.indexOf(m) === -1) continue;
+            var d = getNthWeekday(y, m, w, n);
+            if (d >= today) return d;
+        }
+        return today;
+    }
+
+    function updateContests() {
+        var list = document.getElementById('contest-list');
+        if (!list) return;
+        var now = new Date();
+        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var items = [
+            { name: "SSB Liga (KV 80 m)", date: nextContest(6, 1, null) },
+            { name: "FM Pohár (VKV 2m / 70cm)", date: nextContest(6, 2, null) },
+            { name: "Provozní aktiv VKV", date: nextContest(0, 3, null) },
+            { name: "Subregionální závod / IARU Region 1 VKV", date: nextContest(6, 1, [2, 4, 6, 8, 9]) },
+            { name: "OK / OM DX Contest (KV)", date: nextContest(6, 2, [10]) }
+        ];
+        items.sort(function(a, b) { return a.date - b.date; });
+        var html = '<table>';
+        items.forEach(function(item) {
+            var days = Math.round((item.date - today) / 86400000);
+            var dStr = item.date.getDate() + '. ' + (item.date.getMonth() + 1) + '. ' + item.date.getFullYear();
+            var info = days === 0 ? 'DNES!' : (days === 1 ? 'zítra' : 'za ' + days + ' dní');
+            html += '<tr><td><strong>' + item.name + '</strong></td><td>' + dStr + '</td><td style="color: var(--accent); font-weight: bold;">' + info + '</td></tr>';
+        });
+        html += '</table>';
+        list.innerHTML = html;
+    }
+
+  </html>
+  document.addEventListener('DOMContentLoaded', updateContests);
+</script>
+<script>
+    function getNthWeekday(y, m, w, n) {
+        var first = new Date(y, m, 1);
+        var diff = (w - first.getDay() + 7) % 7;
+        return new Date(y, m, 1 + diff + (n - 1) * 7);
+    }
+
+    function nextContest(w, n, months) {
+        var now = new Date();
+        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        for (var i = 0; i < 14; i++) {
+            var y = today.getFullYear() + Math.floor((today.getMonth() + i) / 12);
+            var m = (today.getMonth() + i) % 12;
+            if (months && months.indexOf(m) === -1) continue;
+            var d = getNthWeekday(y, m, w, n);
+            if (d >= today) return d;
+        }
+        return today;
+    }
+
+    function updateContests() {
+        var list = document.getElementById('contest-list');
+        if (!list) return;
+        var now = new Date();
+        var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        var items = [
+            { name: "SSB Liga (KV 80 m)", date: nextContest(6, 1, null) },
+            { name: "FM Pohár (VKV 2m / 70cm)", date: nextContest(6, 2, null) },
+            { name: "Provozní aktiv VKV", date: nextContest(0, 3, null) },
+            { name: "Subregionální závod / IARU Region 1 VKV", date: nextContest(6, 1, [2, 4, 6, 8, 9]) },
+            { name: "OK / OM DX Contest (KV)", date: nextContest(6, 2, [10]) }
+        ];
+        items.sort(function(a, b) { return a.date - b.date; });
+        var html = '';
+        items.forEach(function(item) {
+            var days = Math.round((item.date - today) / 86400000);
+            var dStr = item.date.getDate() + '. ' + (item.date.getMonth() + 1) + '. ' + item.date.getFullYear();
+            var info = days === 0 ? 'DNES!' : (days === 1 ? 'zítra' : 'za ' + days + ' dní');
+            html += '<tr><td><strong>' + item.name + '</strong></td><td>' + dStr + '</td><td style="color: var(--accent); font-weight: bold;">' + info + '</td></tr>';
+        });
+        list.innerHTML = html;
+    }
+
+    document.addEventListener('DOMContentLoaded', updateContests);
+</script>
 </body>
-</html>
